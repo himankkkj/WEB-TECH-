@@ -2,6 +2,11 @@
 (function () {
   "use strict";
 
+  /* when embedded in an iframe (e.g. Google Sites), hide the site's own nav + footer
+     so only the page content shows; direct view keeps the full nav */
+  try { if (window.self !== window.top) document.documentElement.classList.add("embedded"); }
+  catch (e) { document.documentElement.classList.add("embedded"); }
+
   /* mobile nav */
   var bar = document.getElementById("topbar");
   var tog = document.getElementById("navToggle");

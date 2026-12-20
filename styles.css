@@ -112,6 +112,12 @@ img{max-width:100%;display:block}
 /* reveal off (classic doc = no entrance motion) */
 .reveal{opacity:1;transform:none}
 
+/* embedded mode (inside an iframe, e.g. Google Sites): hide site nav + footer */
+.embedded .topbar{display:none!important}
+.embedded .footer{display:none!important}
+.embedded .banner{padding-top:34px}
+.embedded body,html.embedded body{background:#fff}
+
 /* responsive */
 @media(max-width:820px){
   .figrow{grid-template-columns:1fr}

@@ -54,8 +54,14 @@
   <section class="sec" id="s1">
     <h2><span class="n">1.0</span>Introduction to web technology</h2>
     <p class="lead">Web technology is the collection of languages, frameworks, tools and techniques used to build websites and web applications.</p>
-    <p>It is the foundation of the digital services we use every day: online shopping, learning platforms, social media, banking and college portals all run on the same basic building blocks.</p>
-    <p>A website is never built with a single technology. HTML defines the structure of a page, CSS controls how it looks, and JavaScript adds behaviour. Behind the page, a server receives requests, applies the rules of the application and reads or writes data in a database.</p>
+    <ul>
+      <li>It powers the services we use every day: online shopping, learning platforms, social media, banking and college portals.</li>
+      <li>A website is never built with one technology alone.</li>
+      <li><b>HTML</b> defines the structure of a page.</li>
+      <li><b>CSS</b> controls how the page looks.</li>
+      <li><b>JavaScript</b> adds behaviour and interactivity.</li>
+      <li>Behind the page, a <b>server</b> receives requests, applies the rules and reads or writes data in a <b>database</b>.</li>
+    </ul>
     <div class="grid3">
       <div class="sub"><h3>Frontend</h3><p>Everything the user sees and touches in the browser: layout, colours, buttons, forms and the way the page responds.</p></div>
       <div class="sub"><h3>Backend</h3><p>The server side: it checks who the user is, validates requests, applies the business rules and talks to the database.</p></div>
@@ -70,15 +76,23 @@
     <div class="grid2">
       <div class="sub">
         <h3><span class="n">2.1</span>HTML, HyperText Markup Language</h3>
-        <p>HTML is the standard markup language for the structure of web pages. It organises content into headings, paragraphs, images, links, tables, forms and sections.</p>
-        <p>I learned to use semantic elements such as <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code> and <code>footer</code>, so the structure means something to browsers, search engines and screen readers, not just to the eye.</p>
+        <ul>
+          <li>The standard markup language for the structure of web pages.</li>
+          <li>Organises content into headings, paragraphs, images, links, tables, forms and sections.</li>
+          <li>Semantic elements such as <code>header</code>, <code>nav</code>, <code>main</code> and <code>footer</code> give the structure meaning.</li>
+          <li>Good structure helps browsers, search engines and screen readers.</li>
+        </ul>
         <p class="chips-label">Topics I explored</p>
         <ul class="chips"><li>Elements</li><li>Attributes</li><li>Forms</li><li>Tables</li><li>Links</li><li>Images</li><li>Semantic HTML</li><li>Accessibility</li></ul>
       </div>
       <div class="sub">
         <h3><span class="n">2.2</span>CSS, Cascading Style Sheets</h3>
-        <p>CSS controls how a page looks: colours, fonts, spacing, borders, backgrounds and layout. It turns a plain HTML document into a clear, attractive interface.</p>
-        <p>The most useful part for me was layout with Flexbox and Grid, and media queries, which let one page adapt to desktops, tablets and phones without writing separate versions.</p>
+        <ul>
+          <li>Controls colours, fonts, spacing, borders, backgrounds and layout.</li>
+          <li>Turns a plain HTML document into a clear, attractive interface.</li>
+          <li>Flexbox and Grid arrange elements in rows, columns and grids.</li>
+          <li>Media queries let one page adapt to desktops, tablets and phones.</li>
+        </ul>
         <p class="chips-label">Topics I explored</p>
         <ul class="chips"><li>Selectors</li><li>Box model</li><li>Colours</li><li>Typography</li><li>Flexbox</li><li>Grid</li><li>Media queries</li><li>Transitions</li></ul>
       </div>
@@ -92,8 +106,13 @@
   <section class="sec" id="s3">
     <h2><span class="n">3.0</span>JavaScript: making websites interactive</h2>
     <p class="lead">JavaScript is the programming language of the browser. While HTML creates the structure and CSS controls the appearance, JavaScript makes the page respond to the user.</p>
-    <p>With JavaScript I learned to handle clicks and key presses, validate forms before they are sent, change the page through the DOM, and fetch data from a server without reloading the page.</p>
-    <p>I also learned how JavaScript deals with work that takes time, such as a network request. Promises and <code>async</code>/<code>await</code> let the page stay responsive while it waits for data to arrive.</p>
+    <ul>
+      <li>Handle clicks, key presses and other user events.</li>
+      <li>Validate forms before they are sent to the server.</li>
+      <li>Change the page through the DOM without reloading it.</li>
+      <li>Fetch data from a server with the Fetch API.</li>
+      <li>Handle slow work such as network requests with Promises and <code>async</code>/<code>await</code>, so the page stays responsive.</li>
+    </ul>
     <div class="grid2">
       <div class="sub">
         <h3><span class="n">3.1</span>Language basics</h3>
@@ -112,17 +131,34 @@
 
   <section class="sec" id="s4">
     <h2><span class="n">4.0</span>Node.js and Express.js: backend development</h2>
-    <p>The backend is the part of an application the user never sees. It receives requests from the frontend, decides whether they are allowed, applies the rules, and sends back a response.</p>
+    <p>The backend is the part of an application the user never sees. For every request it:</p>
+    <ul>
+      <li>receives the request from the frontend,</li>
+      <li>checks whether it is allowed,</li>
+      <li>applies the rules of the application,</li>
+      <li>reads or writes the database,</li>
+      <li>and sends back a response.</li>
+    </ul>
     <div class="grid2">
       <div class="sub">
         <h3><span class="n">4.1</span>Node.js</h3>
-        <p>Node.js is a JavaScript runtime that runs JavaScript outside the browser, so the same language can be used for the server. Its non-blocking design lets one server handle many requests at the same time.</p>
+        <ul>
+          <li>A JavaScript runtime that runs JavaScript outside the browser.</li>
+          <li>The same language can be used for both frontend and server.</li>
+          <li>Its non-blocking design lets one server handle many requests at once.</li>
+          <li>npm gives access to thousands of ready-made packages.</li>
+        </ul>
         <p class="chips-label">Topics I explored</p>
         <ul class="chips"><li>Runtime environment</li><li>Modules</li><li>npm</li><li>File system</li><li>Asynchronous code</li><li>Environment variables</li></ul>
       </div>
       <div class="sub">
         <h3><span class="n">4.2</span>Express.js</h3>
-        <p>Express is a small framework for Node.js that makes it simple to create web servers and REST APIs. It handles routing, reading requests, sending responses and running middleware.</p>
+        <ul>
+          <li>A small framework on top of Node.js for web servers and REST APIs.</li>
+          <li>Routing: matches each URL and method to the right handler.</li>
+          <li>Reads requests and sends JSON responses with status codes.</li>
+          <li>Middleware runs shared steps such as authentication and validation.</li>
+        </ul>
         <p class="chips-label">Topics I explored</p>
         <ul class="chips"><li>Server creation</li><li>Routing</li><li>REST APIs</li><li>HTTP methods</li><li>Status codes</li><li>Middleware</li><li>Authentication (JWT)</li></ul>
       </div>
@@ -139,7 +175,12 @@
       </tbody>
     </table>
     <h3>Authentication</h3>
-    <p>Many routes must know who is calling them. After signing in, the frontend sends a JSON Web Token (JWT) with each request, and middleware on the server verifies it before the route runs. Routes for admins also check the user's role.</p>
+    <ul>
+      <li>The user signs in and receives a JSON Web Token (JWT).</li>
+      <li>The frontend sends the JWT with every request.</li>
+      <li>Middleware on the server verifies the token before the route runs.</li>
+      <li>Admin routes also check the user's role.</li>
+    </ul>
     <div class="outcome">
       <h4>My learning outcome</h4>
       <p>Node.js and Express showed me how a server receives, checks, processes and answers requests from the frontend, and how to protect data behind authentication.</p>
@@ -149,8 +190,13 @@
   <section class="sec" id="s5">
     <h2><span class="n">5.0</span>React.js: modern frontend development</h2>
     <p class="lead">React is a JavaScript library for building user interfaces out of components: small, reusable pieces that each manage one part of the screen.</p>
-    <p>Instead of changing the page by hand, in React I describe what the interface should look like for the current data, and React updates the page when that data changes. This makes larger interfaces much easier to organise.</p>
-    <p>I learned how components combine into a full single-page application, how data flows down through props and is kept in state, how hooks such as <code>useState</code> and <code>useEffect</code> work, and how React talks to a backend API to show live data.</p>
+    <ul>
+      <li>I describe what the screen should look like for the current data, and React updates the page when the data changes.</li>
+      <li>Components combine into a full single-page application.</li>
+      <li>Data flows down through <b>props</b> and is kept in <b>state</b>.</li>
+      <li>Hooks such as <code>useState</code> and <code>useEffect</code> manage state and side effects.</li>
+      <li>React fetches live data from a backend API.</li>
+    </ul>
     <div class="grid2">
       <div class="sub">
         <h3><span class="n">5.1</span>Core ideas</h3>
@@ -173,16 +219,31 @@
     <div class="grid2">
       <div class="sub">
         <h3><span class="n">6.1</span>Relational: SQL and PostgreSQL</h3>
-        <p>Data is kept in tables with fixed columns. Primary and foreign keys link the tables together, and SQL queries read and combine them. Constraints keep the data correct.</p>
+        <ul>
+          <li>Data is kept in tables with fixed columns.</li>
+          <li>Primary and foreign keys link the tables together.</li>
+          <li>SQL queries read and combine the tables.</li>
+          <li>Constraints reject invalid data.</li>
+        </ul>
         <ul class="chips"><li>Tables and schemas</li><li>Primary keys</li><li>Foreign keys</li><li>Joins</li><li>Constraints</li><li>Views</li></ul>
       </div>
       <div class="sub">
         <h3><span class="n">6.2</span>Document: MongoDB</h3>
-        <p>Data is kept as flexible JSON-like documents grouped in collections. It suits data whose shape changes often or that is naturally nested.</p>
+        <ul>
+          <li>Data is kept as flexible JSON-like documents.</li>
+          <li>Documents are grouped in collections.</li>
+          <li>Suits data whose shape changes often or that is naturally nested.</li>
+        </ul>
         <ul class="chips"><li>Documents</li><li>Collections</li><li>CRUD operations</li><li>Flexible schema</li></ul>
       </div>
     </div>
-    <p>For CampusCare I chose PostgreSQL, hosted on Supabase, because the data is strongly connected: users report issues, issues belong to places and categories, and every status change is recorded. The schema is shown on the <a href="software-engineering.html#s6">Software Engineering</a> page.</p>
+    <p>For CampusCare I chose PostgreSQL, hosted on Supabase, because the data is strongly connected:</p>
+    <ul>
+      <li>users report issues,</li>
+      <li>issues belong to places and categories,</li>
+      <li>and every status change is recorded.</li>
+    </ul>
+    <p>The schema is shown on the <a href="software-engineering.html#s6">Software Engineering</a> page.</p>
     <div class="outcome">
       <h4>My learning outcome</h4>
       <p>I can design a data structure with tables, keys and relationships, and connect it to a backend so an application stores and retrieves data reliably.</p>

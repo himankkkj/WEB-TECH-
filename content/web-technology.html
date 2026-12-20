@@ -1,0 +1,190 @@
+<section class="banner">
+  <div class="wrap banner-in">
+    <div>
+      <h1>Web Technology</h1>
+      <p class="tagline">Understanding the technologies behind the web</p>
+      <p>Web technology brings together creativity, programming and problem solving. It lets me turn an idea into a website or application that anyone can open over the internet, on any device.</p>
+      <p>My learning this semester covered how web pages are structured, how they are styled, how they become interactive, and how servers and databases process and store information. I learned each layer step by step and then used all of them together in the CampusCare project.</p>
+    </div>
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#s1"><b>1.0</b>Introduction to web technology</a></li>
+        <li><a href="#s2"><b>2.0</b>HTML and CSS</a></li>
+        <li><a href="#s3"><b>3.0</b>JavaScript</a></li>
+        <li><a href="#s4"><b>4.0</b>Node.js and Express.js</a></li>
+        <li><a href="#s5"><b>5.0</b>React.js</a></li>
+        <li><a href="#s6"><b>6.0</b>Databases</a></li>
+        <li><a href="#s7"><b>7.0</b>Tools and deployment</a></li>
+        <li><a href="#s8"><b>8.0</b>How the layers work together</a></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="sec" id="s1">
+    <h2><span class="n">1.0</span>Introduction to web technology</h2>
+    <p class="lead">Web technology is the collection of languages, frameworks, tools and techniques used to build websites and web applications.</p>
+    <p>It is the foundation of the digital services we use every day: online shopping, learning platforms, social media, banking and college portals all run on the same basic building blocks.</p>
+    <p>A website is never built with a single technology. HTML defines the structure of a page, CSS controls how it looks, and JavaScript adds behaviour. Behind the page, a server receives requests, applies the rules of the application and reads or writes data in a database.</p>
+    <div class="grid3">
+      <div class="sub"><h3>Frontend</h3><p>Everything the user sees and touches in the browser: layout, colours, buttons, forms and the way the page responds.</p></div>
+      <div class="sub"><h3>Backend</h3><p>The server side: it checks who the user is, validates requests, applies the business rules and talks to the database.</p></div>
+      <div class="sub"><h3>Database</h3><p>Where the application's information lives permanently, organised so it can be stored, searched and updated reliably.</p></div>
+    </div>
+    <p>My objective was to understand how each of these layers works on its own, and how they communicate to form one complete, working application.</p>
+  </section>
+
+  <section class="sec" id="s2">
+    <h2><span class="n">2.0</span>HTML and CSS: structure and design</h2>
+    <p>HTML and CSS are the first two technologies every web developer learns. One gives a page its content and meaning, the other gives it its appearance.</p>
+    <div class="grid2">
+      <div class="sub">
+        <h3><span class="n">2.1</span>HTML, HyperText Markup Language</h3>
+        <p>HTML is the standard markup language for the structure of web pages. It organises content into headings, paragraphs, images, links, tables, forms and sections.</p>
+        <p>I learned to use semantic elements such as <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code> and <code>footer</code>, so the structure means something to browsers, search engines and screen readers, not just to the eye.</p>
+        <p class="chips-label">Topics I explored</p>
+        <ul class="chips"><li>Elements</li><li>Attributes</li><li>Forms</li><li>Tables</li><li>Links</li><li>Images</li><li>Semantic HTML</li><li>Accessibility</li></ul>
+      </div>
+      <div class="sub">
+        <h3><span class="n">2.2</span>CSS, Cascading Style Sheets</h3>
+        <p>CSS controls how a page looks: colours, fonts, spacing, borders, backgrounds and layout. It turns a plain HTML document into a clear, attractive interface.</p>
+        <p>The most useful part for me was layout with Flexbox and Grid, and media queries, which let one page adapt to desktops, tablets and phones without writing separate versions.</p>
+        <p class="chips-label">Topics I explored</p>
+        <ul class="chips"><li>Selectors</li><li>Box model</li><li>Colours</li><li>Typography</li><li>Flexbox</li><li>Grid</li><li>Media queries</li><li>Transitions</li></ul>
+      </div>
+    </div>
+    <div class="outcome">
+      <h4>My learning outcome</h4>
+      <p>With HTML and CSS together I can build structured, attractive and responsive pages. They are the foundation of every frontend I build, including CampusCare.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="s3">
+    <h2><span class="n">3.0</span>JavaScript: making websites interactive</h2>
+    <p class="lead">JavaScript is the programming language of the browser. While HTML creates the structure and CSS controls the appearance, JavaScript makes the page respond to the user.</p>
+    <p>With JavaScript I learned to handle clicks and key presses, validate forms before they are sent, change the page through the DOM, and fetch data from a server without reloading the page.</p>
+    <p>I also learned how JavaScript deals with work that takes time, such as a network request. Promises and <code>async</code>/<code>await</code> let the page stay responsive while it waits for data to arrive.</p>
+    <div class="grid2">
+      <div class="sub">
+        <h3><span class="n">3.1</span>Language basics</h3>
+        <ul class="chips"><li>Variables</li><li>Data types</li><li>Operators</li><li>Conditions</li><li>Loops</li><li>Functions</li><li>Arrays</li><li>Objects</li></ul>
+      </div>
+      <div class="sub">
+        <h3><span class="n">3.2</span>JavaScript in the browser</h3>
+        <ul class="chips"><li>DOM manipulation</li><li>Event handling</li><li>Form validation</li><li>Promises</li><li>async / await</li><li>Fetch API</li><li>JSON</li></ul>
+      </div>
+    </div>
+    <div class="outcome">
+      <h4>My learning outcome</h4>
+      <p>JavaScript moved me beyond static pages into interactive ones, and it gave me the programming base I later used for both React and Node.js.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="s4">
+    <h2><span class="n">4.0</span>Node.js and Express.js: backend development</h2>
+    <p>The backend is the part of an application the user never sees. It receives requests from the frontend, decides whether they are allowed, applies the rules, and sends back a response.</p>
+    <div class="grid2">
+      <div class="sub">
+        <h3><span class="n">4.1</span>Node.js</h3>
+        <p>Node.js is a JavaScript runtime that runs JavaScript outside the browser, so the same language can be used for the server. Its non-blocking design lets one server handle many requests at the same time.</p>
+        <p class="chips-label">Topics I explored</p>
+        <ul class="chips"><li>Runtime environment</li><li>Modules</li><li>npm</li><li>File system</li><li>Asynchronous code</li><li>Environment variables</li></ul>
+      </div>
+      <div class="sub">
+        <h3><span class="n">4.2</span>Express.js</h3>
+        <p>Express is a small framework for Node.js that makes it simple to create web servers and REST APIs. It handles routing, reading requests, sending responses and running middleware.</p>
+        <p class="chips-label">Topics I explored</p>
+        <ul class="chips"><li>Server creation</li><li>Routing</li><li>REST APIs</li><li>HTTP methods</li><li>Status codes</li><li>Middleware</li><li>Authentication (JWT)</li></ul>
+      </div>
+    </div>
+    <h3>REST APIs and HTTP methods</h3>
+    <p>A REST API exposes the data of an application as resources that the frontend can work with through standard HTTP methods. In CampusCare, issues are one such resource.</p>
+    <table class="kv">
+      <thead><tr><th scope="col">Method</th><th scope="col">What it does, with a CampusCare example</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">GET</th><td>Reads data. <code>GET /api/issues</code> returns the issue feed.</td></tr>
+        <tr><th scope="row">POST</th><td>Creates data. <code>POST /api/issues</code> reports a new issue.</td></tr>
+        <tr><th scope="row">PATCH</th><td>Updates part of a record. An admin changes an issue's status or department.</td></tr>
+        <tr><th scope="row">DELETE</th><td>Removes a resource.</td></tr>
+      </tbody>
+    </table>
+    <h3>Authentication</h3>
+    <p>Many routes must know who is calling them. After signing in, the frontend sends a JSON Web Token (JWT) with each request, and middleware on the server verifies it before the route runs. Routes for admins also check the user's role.</p>
+    <div class="outcome">
+      <h4>My learning outcome</h4>
+      <p>Node.js and Express showed me how a server receives, checks, processes and answers requests from the frontend, and how to protect data behind authentication.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="s5">
+    <h2><span class="n">5.0</span>React.js: modern frontend development</h2>
+    <p class="lead">React is a JavaScript library for building user interfaces out of components: small, reusable pieces that each manage one part of the screen.</p>
+    <p>Instead of changing the page by hand, in React I describe what the interface should look like for the current data, and React updates the page when that data changes. This makes larger interfaces much easier to organise.</p>
+    <p>I learned how components combine into a full single-page application, how data flows down through props and is kept in state, how hooks such as <code>useState</code> and <code>useEffect</code> work, and how React talks to a backend API to show live data.</p>
+    <div class="grid2">
+      <div class="sub">
+        <h3><span class="n">5.1</span>Core ideas</h3>
+        <ul class="chips"><li>Components</li><li>JSX</li><li>Props</li><li>State</li><li>Hooks</li><li>Conditional rendering</li><li>Lists and keys</li></ul>
+      </div>
+      <div class="sub">
+        <h3><span class="n">5.2</span>Building an application</h3>
+        <ul class="chips"><li>Event handling</li><li>Controlled forms</li><li>React Router</li><li>API integration</li><li>Loading and error states</li></ul>
+      </div>
+    </div>
+    <div class="outcome">
+      <h4>My learning outcome</h4>
+      <p>React lets me build organised, reusable and interactive interfaces the way modern web applications are structured. The whole CampusCare frontend is built with it.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="s6">
+    <h2><span class="n">6.0</span>Databases: storing application data</h2>
+    <p>A database stores and manages the information an application depends on, so it is still there after the server restarts and can be searched quickly.</p>
+    <div class="grid2">
+      <div class="sub">
+        <h3><span class="n">6.1</span>Relational: SQL and PostgreSQL</h3>
+        <p>Data is kept in tables with fixed columns. Primary and foreign keys link the tables together, and SQL queries read and combine them. Constraints keep the data correct.</p>
+        <ul class="chips"><li>Tables and schemas</li><li>Primary keys</li><li>Foreign keys</li><li>Joins</li><li>Constraints</li><li>Views</li></ul>
+      </div>
+      <div class="sub">
+        <h3><span class="n">6.2</span>Document: MongoDB</h3>
+        <p>Data is kept as flexible JSON-like documents grouped in collections. It suits data whose shape changes often or that is naturally nested.</p>
+        <ul class="chips"><li>Documents</li><li>Collections</li><li>CRUD operations</li><li>Flexible schema</li></ul>
+      </div>
+    </div>
+    <p>For CampusCare I chose PostgreSQL, hosted on Supabase, because the data is strongly connected: users report issues, issues belong to places and categories, and every status change is recorded. The schema is shown on the <a href="software-engineering.html#s6">Software Engineering</a> page.</p>
+    <div class="outcome">
+      <h4>My learning outcome</h4>
+      <p>I can design a data structure with tables, keys and relationships, and connect it to a backend so an application stores and retrieves data reliably.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="s7">
+    <h2><span class="n">7.0</span>Tools and deployment</h2>
+    <p>Building and shipping an application needs more than code. These are the tools I used to manage, build and publish my work.</p>
+    <div class="grid3">
+      <div class="sub"><h3>Git and GitHub</h3><p>Version control: every change is saved as a commit, so I can see the history and go back if something breaks. GitHub stores the code online.</p></div>
+      <div class="sub"><h3>Vite and npm</h3><p>npm installs the packages a project needs. Vite runs a fast development server and builds the frontend into small files ready for the web.</p></div>
+      <div class="sub"><h3>Cloud deployment</h3><p>The CampusCare frontend runs on Cloudflare Workers and the Express API on Render, with the database and photo storage on Supabase.</p></div>
+    </div>
+    <div class="outcome">
+      <h4>My learning outcome</h4>
+      <p>These tools let me manage my code safely and put a working application live on the internet, not just run it on my own laptop.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="s8">
+    <h2><span class="n">8.0</span>How the layers work together</h2>
+    <p>The clearest way to see the whole picture is to follow one action through every layer. Here is what happens when a student opens the issue feed in CampusCare.</p>
+    <ol class="steps">
+      <li><h4>The browser loads the app</h4><p>HTML, CSS and the JavaScript bundle built by Vite are downloaded and React draws the interface.</p></li>
+      <li><h4>React requests the data</h4><p>A component calls <code>fetch("/api/issues")</code>, sending the user's JWT with the request.</p></li>
+      <li><h4>Express checks the request</h4><p>Middleware verifies the token and the route reads any filters from the query.</p></li>
+      <li><h4>The database answers</h4><p>The server runs an SQL query on PostgreSQL and receives the matching issues.</p></li>
+      <li><h4>The server responds with JSON</h4><p>Express sends the issues back with status <code>200 OK</code>.</p></li>
+      <li><h4>React updates the page</h4><p>The new data is stored in state and React shows the feed, without a page reload.</p></li>
+    </ol>
+  </section>
+</main>

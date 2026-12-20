@@ -1,0 +1,231 @@
+<section class="banner">
+  <div class="wrap banner-in">
+    <div>
+      <h1>Software Engineering</h1>
+      <p class="tagline">Planning, modelling and testing software before and while it is built</p>
+      <p>Software engineering is the disciplined way of building software: understanding the problem, writing down the requirements, designing the system, implementing it, and testing it so that it works and keeps working.</p>
+      <p>I applied this process to CampusCare. Before writing the application I gathered its requirements and modelled it with six UML diagrams: block, use case, ER, activity, state transition and sequence. I then built it test-first and checked it with a full set of test cases. This page walks through each step.</p>
+    </div>
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#s1"><b>1.0</b>What is software engineering</a></li>
+        <li><a href="#s2"><b>2.0</b>Development process</a></li>
+        <li><a href="#s3"><b>3.0</b>Requirements</a></li>
+        <li><a href="#s4"><b>4.0</b>Block diagram</a></li>
+        <li><a href="#s5"><b>5.0</b>Use case diagram</a></li>
+        <li><a href="#s6"><b>6.0</b>ER diagram and schema</a></li>
+        <li><a href="#s7"><b>7.0</b>Activity diagram</a></li>
+        <li><a href="#s8"><b>8.0</b>State transition diagram</a></li>
+        <li><a href="#s9"><b>9.0</b>Sequence diagram</a></li>
+        <li><a href="#s10"><b>10.0</b>Testing</a></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="sec" id="s1">
+    <h2><span class="n">1.0</span>What is software engineering</h2>
+    <p class="lead">Writing code is only one part of building software. Software engineering covers everything around it that decides whether the result is useful, correct and maintainable.</p>
+    <p>Without a plan, a project grows feature by feature until nobody is sure how the pieces fit, and every change risks breaking something else. A structured process avoids this: the requirements say what to build, the design says how the parts fit together, and the tests prove that each rule actually works.</p>
+    <div class="grid3">
+      <div class="sub"><h3>Clarity</h3><p>Requirements and diagrams make the system understandable before a single line of code is written.</p></div>
+      <div class="sub"><h3>Quality</h3><p>Testing at every step catches mistakes early, when they are cheapest to fix.</p></div>
+      <div class="sub"><h3>Maintainability</h3><p>A clear design and automated tests make it safe to change the system later.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s2">
+    <h2><span class="n">2.0</span>Development process</h2>
+    <p>I followed the stages of the software development life cycle (SDLC) for CampusCare. Each stage produced something the next one relied on.</p>
+    <ol class="steps">
+      <li><h4>Requirements</h4><p>I listed who would use the system (students, admins and the public) and what each of them needs to do, along with rules such as "only college accounts may sign in" and "at most five reports per day".</p></li>
+      <li><h4>Design</h4><p>I modelled the system with six UML diagrams: the architecture, the use cases, the data, the main workflow, the life of an issue and the order of messages when a report is posted.</p></li>
+      <li><h4>Implementation</h4><p>I built the React frontend, the Express REST API and the PostgreSQL database, following the diagrams. Core rules were written test-first.</p></li>
+      <li><h4>Testing</h4><p>I designed functional, interface and performance test cases, plus cases from equivalence partitioning and boundary value analysis. All of them are automated.</p></li>
+      <li><h4>Deployment</h4><p>The frontend went live on Cloudflare Workers, the API on Render, and the database and photo storage on Supabase.</p></li>
+      <li><h4>Maintenance</h4><p>Because the tests run on every change, I can fix bugs and add features without breaking what already works.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="s3">
+    <h2><span class="n">3.0</span>Requirements</h2>
+    <p>Requirements describe what the system must do (functional) and how well it must do it (non-functional).</p>
+    <div class="grid2">
+      <div class="sub">
+        <h3><span class="n">3.1</span>Functional requirements</h3>
+        <ul>
+          <li>Students sign in with Google, and only <code>@kletech.ac.in</code> accounts are allowed.</li>
+          <li>A student can report an issue with a title, details, location, category and photo.</li>
+          <li>Before posting, the system shows similar open issues, so the student can upvote instead of duplicating.</li>
+          <li>Students can upvote ("Me too"), comment on and flag issues, but cannot upvote their own report.</li>
+          <li>Admins triage a priority queue, assign departments, change status and merge duplicates.</li>
+          <li>The reporter confirms a fix or reopens the issue if it is still broken.</li>
+          <li>Anyone can view the public campus dashboard without signing in.</li>
+        </ul>
+      </div>
+      <div class="sub">
+        <h3><span class="n">3.2</span>Non-functional requirements</h3>
+        <ul>
+          <li><b>Security:</b> every request is authenticated with a JWT, and admin routes check the role.</li>
+          <li><b>Fair use:</b> at most 5 reports per student per day; 3 strikes lead to an automatic ban.</li>
+          <li><b>Performance:</b> the feed is paginated, photos are compressed to WebP, and dashboard numbers are cached for 60 seconds.</li>
+          <li><b>Reliability:</b> rate limits and request size limits protect the API.</li>
+          <li><b>Usability:</b> works on phones, labels every field and keeps form drafts.</li>
+          <li><b>Data integrity:</b> the database is normalised and its constraints reject invalid data.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s4">
+    <h2><span class="n">4.0</span>Block diagram: system architecture</h2>
+    <p>The block diagram shows the main parts of CampusCare and how they connect. The system has three layers.</p>
+    <ul>
+      <li><b>Presentation layer:</b> the React and Vite single-page app running on a Cloudflare Worker, with screens for the feed, reporting, my issues, issue detail, the admin queue and the public dashboard.</li>
+      <li><b>Application layer:</b> the Express REST API on Node.js, hosted on Render, with modules for authentication, issues, upvotes and comments, moderation, the dashboard and notifications.</li>
+      <li><b>Data layer:</b> Supabase provides the PostgreSQL database, sign-in tokens (verified through JWKS) and object storage for photos. Photos are uploaded straight from the browser to storage.</li>
+    </ul>
+    <figure class="fig">
+      <a href="assets/diagrams/block-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/block-diagram.png" alt="Block diagram: users use the React frontend, which calls the Express REST API over HTTPS with a JWT; the API runs SQL queries on Supabase PostgreSQL, uses Supabase Auth, and photos go directly to Supabase Storage." loading="lazy"></a>
+      <figcaption><b>Figure 1.</b> CampusCare block diagram. Click the image to open it full size.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="s5">
+    <h2><span class="n">5.0</span>Use case diagram</h2>
+    <p>The use case diagram shows who uses the system and what each of them can do. It has three actors.</p>
+    <div class="grid3">
+      <div class="sub"><h3>Student</h3><p>Signs in with Google, browses the feed and their own issues, reports issues, upvotes, comments, flags posts, and confirms or reopens a fix.</p></div>
+      <div class="sub"><h3>Admin</h3><p>Triages the priority queue, assigns departments, changes status, merges duplicates, removes posts, manages places and categories, and invites other admins.</p></div>
+      <div class="sub"><h3>Public viewer</h3><p>Views the campus dashboard without signing in. An admin is also a student and can do everything a student can.</p></div>
+    </div>
+    <figure class="fig">
+      <a href="assets/diagrams/use-case-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/use-case-diagram.png" alt="Use case diagram with Student, Admin and Public Viewer actors and their use cases inside the CampusCare system boundary." loading="lazy"></a>
+      <figcaption><b>Figure 2.</b> CampusCare use case diagram.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="s6">
+    <h2><span class="n">6.0</span>ER diagram and database schema</h2>
+    <p>The ER diagram models the data. <b>Issues</b> sit at the centre: each issue is reported by a user, classified by a category, located at a spot inside a building, and may be assigned to a department. An issue has photos, comments, upvotes and a history of status changes.</p>
+    <p>The relationships carry the rules: one user reports many issues (1 : N), many users upvote many issues (M : N, stored in an upvotes table), and one building contains many spots.</p>
+    <figure class="fig">
+      <a href="assets/diagrams/er-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/er-diagram.png" alt="Chen-notation ER diagram with entities Users, Issues, Categories, Departments, Buildings, Spots, Comments, Issue_Photos and Status_Changes and their relationships." loading="lazy"></a>
+      <figcaption><b>Figure 3.</b> ER diagram (Chen notation): entities, attributes and relationships.</figcaption>
+    </figure>
+    <h3>From ER diagram to tables</h3>
+    <p>The ER diagram was converted into PostgreSQL tables. Every table is in Boyce–Codd normal form (BCNF). Values that can be worked out from other data, such as an issue's current status, its upvote count, its fix time and whether it is overdue, are never stored. They are calculated in a database view, so they can never go out of sync.</p>
+    <p>An issue's status, for example, is simply its most recent row in <code>status_changes</code>, and an issue with no rows is open. This also gives a full timeline of every issue for free.</p>
+    <figure class="fig">
+      <a href="assets/diagrams/schema-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/schema-diagram.png" alt="Relational schema showing each table's columns, primary keys, foreign keys and crow's-foot relationships." loading="lazy"></a>
+      <figcaption><b>Figure 4.</b> Relational schema: tables, keys and cardinalities.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="s7">
+    <h2><span class="n">7.0</span>Activity diagram: report and resolve an issue</h2>
+    <p>The activity diagram follows one issue from sign-in to closure, including every decision along the way.</p>
+    <ol class="steps">
+      <li><h4>Sign in</h4><p>If the account is not a college email, sign-in is rejected and the flow ends.</p></li>
+      <li><h4>Pick location and category</h4><p>The system shows similar issues. If one already exists, the student upvotes it instead and the flow ends.</p></li>
+      <li><h4>Enter details and submit</h4><p>If the report is invalid or over the 5-per-day limit, an error is shown and the student corrects it.</p></li>
+      <li><h4>Issue created, status Open</h4><p>An admin assigns a department, work begins, and the issue moves to Fixed.</p></li>
+      <li><h4>Reporter confirms</h4><p>If it is still broken the issue is reopened and goes back to the admin; otherwise it is closed.</p></li>
+    </ol>
+    <figure class="fig">
+      <a href="assets/diagrams/activity-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/activity-diagram.png" alt="Activity diagram from sign in with Google through duplicate check, validation, assignment and fix, to reporter confirmation and closure." loading="lazy" style="max-height:1100px;width:auto"></a>
+      <figcaption><b>Figure 5.</b> Activity diagram for reporting and resolving an issue.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="s8">
+    <h2><span class="n">8.0</span>State transition diagram: issue lifecycle</h2>
+    <p>Every issue is always in exactly one state, and only certain events can move it to another. Each state also has an action the system performs.</p>
+    <table class="kv">
+      <thead><tr><th scope="col">State</th><th scope="col">What happens</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">New report</th><td>Validate the email, the daily limit and duplicates. Valid reports become Open; invalid ones are Rejected.</td></tr>
+        <tr><th scope="row">Open</th><td>Save the issue and alert admins.</td></tr>
+        <tr><th scope="row">Assigned</th><td>Set the department and owner.</td></tr>
+        <tr><th scope="row">In progress</th><td>Investigate and post updates.</td></tr>
+        <tr><th scope="row">Fixed</th><td>Notify the reporter and wait for confirmation.</td></tr>
+        <tr><th scope="row">Reopened</th><td>The reporter says it is still broken; the admin reassigns it.</td></tr>
+        <tr><th scope="row">Closed</th><td>Record the resolution time. Final state.</td></tr>
+        <tr><th scope="row">Removed</th><td>Spam or abuse: hide the post and give the reporter a strike. Three strikes cause an automatic ban. Final state.</td></tr>
+        <tr><th scope="row">Rejected</th><td>Show an error message. Final state.</td></tr>
+      </tbody>
+    </table>
+    <figure class="fig">
+      <a href="assets/diagrams/state-transition-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/state-transition-diagram.png" alt="State transition diagram of the issue lifecycle: New report, Open, Assigned, In progress, Fixed, Reopened, Closed, Removed and Rejected." loading="lazy"></a>
+      <figcaption><b>Figure 6.</b> State transition diagram of an issue.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="s9">
+    <h2><span class="n">9.0</span>Sequence diagram: report an issue</h2>
+    <p>The sequence diagram shows the messages exchanged between the student, the React frontend, Supabase Storage, the Express API and PostgreSQL when a new issue is posted.</p>
+    <ol class="steps">
+      <li><h4>Photo first</h4><p>The frontend compresses the chosen photo to WebP and uploads it directly to Supabase Storage, which returns a random file path.</p></li>
+      <li><h4>Post the issue</h4><p>When the student taps Post, the frontend sends <code>POST /api/issues</code> with the JWT and the photo path.</p></li>
+      <li><h4>Check the request</h4><p>The API verifies the JWT and checks whether the user is banned or over the daily limit.</p></li>
+      <li><h4>Save in one transaction</h4><p>Inside a transaction the API locks the user's row, re-checks the 5-per-day limit and inserts the issue and its photo, so two reports sent at the same moment cannot both slip past the limit.</p></li>
+      <li><h4>Confirm</h4><p>PostgreSQL returns the new id and code (for example CC-0042); the API answers <code>201 Created</code> and the student sees "Posted CC-0042".</p></li>
+    </ol>
+    <figure class="fig">
+      <a href="assets/diagrams/sequence-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/sequence-diagram.png" alt="Sequence diagram for reporting an issue across Student, Frontend, Supabase Storage, Backend API and PostgreSQL." loading="lazy"></a>
+      <figcaption><b>Figure 7.</b> Sequence diagram for reporting an issue. Solid arrows are requests, dashed arrows are responses.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="s10">
+    <h2><span class="n">10.0</span>Testing</h2>
+    <p>CampusCare is tested at two levels, and both run automatically on every change.</p>
+    <div class="stat-row">
+      <div class="stat"><b>160+</b><span>backend tests (Node test runner)</span></div>
+      <div class="stat"><b>240+</b><span>frontend tests (Vitest)</span></div>
+      <div class="stat"><b>19</b><span>functional test cases</span></div>
+      <div class="stat"><b>16</b><span>boundary value cases</span></div>
+    </div>
+
+    <h3>10.1 Test-driven development</h3>
+    <p>For the core rules I wrote the test before the code, following the red, green, refactor cycle. For example, the rule "a user cannot upvote their own report" started as a failing test expecting <code>403</code>. I then added the smallest check that made it pass, and the test now guards that rule permanently. The daily report limit, the 3-strikes ban, the college-email rule and the title limits were built the same way.</p>
+
+    <h3>10.2 Sample functional test cases</h3>
+    <div class="tbl-wrap">
+      <table class="tc">
+        <thead><tr><th>ID</th><th>Scenario</th><th>Input</th><th>Expected result</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>TC-F01</td><td>Sign up with a college account</td><td>Google sign-in, x@kletech.ac.in</td><td>Profile created as student</td><td>Pass</td></tr>
+          <tr><td>TC-F02</td><td>Reject a non-college account</td><td>x@gmail.com</td><td>Rejected by a database trigger</td><td>Pass</td></tr>
+          <tr><td>TC-F03</td><td>Report a valid issue</td><td>Title "Tap leaking", valid spot and category</td><td>201 Created, code CC-00NN</td><td>Pass</td></tr>
+          <tr><td>TC-F05</td><td>Daily report limit</td><td>6th report within 24 hours</td><td>429, daily limit message</td><td>Pass</td></tr>
+          <tr><td>TC-F07</td><td>Cannot upvote own report</td><td>Reporter votes on own issue</td><td>403</td><td>Pass</td></tr>
+          <tr><td>TC-F11</td><td>Fix and close flow</td><td>Admin marks fixed, reporter confirms</td><td>Status closed, timeline recorded</td><td>Pass</td></tr>
+          <tr><td>TC-F13</td><td>Three strikes ban</td><td>Admin removes a student's 3rd post</td><td>Student is banned</td><td>Pass</td></tr>
+          <tr><td>TC-F16</td><td>Role guard on admin API</td><td>Student calls the admin queue</td><td>403 "Admins only"</td><td>Pass</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>10.3 Equivalence partitioning and boundary value analysis</h3>
+    <p>Instead of testing every possible input, equivalence partitioning splits each input into classes the system treats the same way and tests one value from each. Boundary value analysis then tests the edges of each valid range, where off-by-one mistakes hide.</p>
+    <div class="tbl-wrap">
+      <table class="tc">
+        <thead><tr><th>Rule</th><th>Just below</th><th>Minimum</th><th>Maximum</th><th>Just above</th></tr></thead>
+        <tbody>
+          <tr><td>Issue title length</td><td>2 chars, rejected</td><td>3 chars</td><td>120 chars</td><td>121 chars, rejected</td></tr>
+          <tr><td>Comment length</td><td>0 chars, rejected</td><td>1 char</td><td>1000 chars</td><td>1001 chars, rejected</td></tr>
+          <tr><td>Reports per day</td><td>n/a</td><td>1st</td><td>5th</td><td>6th, rejected (429)</td></tr>
+          <tr><td>Category severity</td><td>-1, rejected</td><td>0</td><td>10</td><td>11, rejected</td></tr>
+          <tr><td>Overdue threshold</td><td>13 days, not overdue</td><td colspan="2">14 days, overdue</td><td>15 days, overdue</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="outcome">
+      <h4>What I learned</h4>
+      <p>Planning and testing take time at the start but save far more later. The diagrams told me exactly what to build, and the tests told me immediately when something broke.</p>
+    </div>
+  </section>
+</main>

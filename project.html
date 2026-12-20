@@ -3,102 +3,205 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project — Web Technologies Portfolio</title>
+<title>Project | Himank Joshi, Web Technologies</title>
+<meta name="description" content="Himank Joshi, Web Technologies portfolio, KLE Technological University.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Lato:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
-
 <header class="topbar" id="topbar">
   <div class="wrap topbar-in">
-    <a href="index.html" class="brand">Web Technologies Portfolio</a>
-    <nav class="navl">
+    <a href="index.html" class="brand">Himank Joshi <span>Web Technologies</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="navl" aria-label="Pages">
       <a href="index.html">About me</a>
       <a href="web-technology.html">Web Technology</a>
       <a href="software-engineering.html">Software Engineering</a>
       <a href="learning.html">Learning</a>
       <a href="skills.html">Skills</a>
-      <a href="project.html" class="active">Project</a>
+      <a href="project.html" class="active" aria-current="page">Project</a>
       <a href="contact.html">Contact</a>
     </nav>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
-
 <section class="banner">
-  <div class="wrap">
-    <h1>CampusCare</h1>
-    <p class="subtitle">A full-stack campus issue tracker for KLE Technological University</p>
+  <div class="wrap banner-in">
+    <div>
+      <h1>CampusCare</h1>
+      <p class="tagline">A full-stack campus issue tracker for KLE Technological University</p>
+      <p>CampusCare is a complete web application that I designed, modelled, built and deployed. Students report campus problems and follow them until they are fixed, while admins manage everything from one queue and the whole campus can see the progress on a public dashboard.</p>
+      <div class="btn-row">
+        <a class="btn light" href="https://campuscare-frontend.jhimank49.workers.dev/" target="_blank" rel="noopener">Open live site</a>
+        <a class="btn" href="software-engineering.html" style="background:var(--deep-2)">See all six diagrams</a>
+      </div>
+    </div>
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#s1"><b>1.0</b>What is CampusCare</a></li>
+        <li><a href="#s2"><b>2.0</b>The problem it solves</a></li>
+        <li><a href="#s3"><b>3.0</b>How it works</a></li>
+        <li><a href="#s4"><b>4.0</b>Key features</a></li>
+        <li><a href="#s5"><b>5.0</b>Tech stack</a></li>
+        <li><a href="#s6"><b>6.0</b>Security and fair use</a></li>
+        <li><a href="#s7"><b>7.0</b>How I built it</a></li>
+        <li><a href="#s8"><b>8.0</b>Live site</a></li>
+        <li><a href="#s9"><b>9.0</b>System design</a></li>
+      </ol>
+    </nav>
   </div>
 </section>
 
-<main class="wrap content">
-  <section class="sec">
-    <h2>Overview</h2>
-    <p>CampusCare lets students report campus problems — broken projectors, Wi-Fi dead zones, lab issues — and track each one from <em>reported</em> to <em>resolved</em>. Admins triage every issue from a single dashboard, and a public board keeps the whole campus informed. It is a complete full-stack application that I designed, modelled, built and deployed.</p>
-  </section>
-
-  <section class="sec">
-    <h2>Live site</h2>
-    <p>The application is deployed and running live. Click below to open it in a new tab.</p>
-    <a class="showcase" href="https://campuscare-frontend.jhimank49.workers.dev/" target="_blank" rel="noopener">
-      <div class="tb"><i></i><i></i><i></i><span class="url">campuscare-frontend.jhimank49.workers.dev</span></div>
-      <img src="assets/campuscare-preview.jpg" alt="CampusCare live application">
-      <figcaption>CampusCare — click to open the live site ↗</figcaption>
-    </a>
-    <div class="btnrow">
-      <a class="btn btn-solid" href="https://campuscare-frontend.jhimank49.workers.dev/" target="_blank" rel="noopener">Open live site ↗</a>
+<main class="wrap">
+  <section class="sec" id="s1">
+    <h2><span class="n">1.0</span>What is CampusCare</h2>
+    <p class="lead">CampusCare is a campus issue-tracking platform. Students report problems they find around campus, such as a leaking tap, a broken projector, a Wi-Fi dead zone or a damaged classroom fixture, and follow each report from the moment it is raised until it is fixed.</p>
+    <p>Admins see every issue in one priority queue, send it to the right department and update its status. A public dashboard shows how many issues are open, overdue and fixed, so the campus can see that problems are actually being handled.</p>
+    <p>It is not a demo page. It is a real, deployed application with a React frontend, an Express REST API and a PostgreSQL database working together, backed by more than 400 automated tests.</p>
+    <div class="stat-row">
+      <div class="stat"><b>3</b><span>user roles: student, admin, public</span></div>
+      <div class="stat"><b>9</b><span>issue states in the lifecycle</span></div>
+      <div class="stat"><b>11</b><span>tables in the database</span></div>
+      <div class="stat"><b>400+</b><span>automated tests</span></div>
     </div>
   </section>
 
-  <section class="sec">
-    <h2>Features</h2>
-    <ul class="list">
-      <li>Report an issue in seconds with category, location and description</li>
-      <li>Track each issue through its lifecycle: reported → in progress → resolved</li>
-      <li>Admin dashboard to triage, assign and update issues</li>
-      <li>Public campus board showing current and resolved issues</li>
-      <li>Secure sign-in with authentication and protected routes</li>
-    </ul>
+  <section class="sec" id="s2">
+    <h2><span class="n">2.0</span>The problem it solves</h2>
+    <p>On a busy campus, problems are usually reported informally, through a message to someone or a complaint in passing, and then forgotten. Nobody has one place to see what has been reported, what is being worked on and what is done.</p>
+    <div class="grid2">
+      <div class="sub"><h3>Scattered reports</h3><p>Complaints arrive through different people and channels, so they are hard to collect and easy to lose.</p></div>
+      <div class="sub"><h3>No tracking</h3><p>A student who reports a problem has no way to see whether anyone has picked it up.</p></div>
+      <div class="sub"><h3>Duplicates</h3><p>The same broken tap gets reported many times, while other problems are never reported at all.</p></div>
+      <div class="sub"><h3>No accountability</h3><p>Without dates and a status, nobody can tell which problems have been ignored for weeks.</p></div>
+    </div>
+    <p>CampusCare replaces this with one clear system: every issue is logged with a code, has a status and a running clock, and stays visible to students and admins until it is closed.</p>
   </section>
 
-  <section class="sec">
-    <h2>Tech stack</h2>
-    <div class="dtable">
-      <div class="drow"><div class="dk">Frontend</div><div class="dv">React, Vite</div></div>
-      <div class="drow"><div class="dk">Backend</div><div class="dv">Node.js, Express (REST API)</div></div>
-      <div class="drow"><div class="dk">Database</div><div class="dv">PostgreSQL (Supabase)</div></div>
-      <div class="drow"><div class="dk">Auth</div><div class="dv">JSON Web Tokens (JWT)</div></div>
-      <div class="drow"><div class="dk">Deployment</div><div class="dv">Cloudflare Workers</div></div>
+  <section class="sec" id="s3">
+    <h2><span class="n">3.0</span>How it works</h2>
+    <ol class="steps">
+      <li><h4>Report</h4><p>A student signs in with their college Google account and picks the building, spot and category. CampusCare shows similar open issues first, so the student can upvote an existing one instead of creating a duplicate.</p></li>
+      <li><h4>Store</h4><p>The report, with a title, details and an optional photo, is sent to the API and saved in the database with the status Open and a code such as CC-0042.</p></li>
+      <li><h4>Triage</h4><p>Admins see the new issue in the priority queue, ranked by severity, upvotes and age. They assign it to a department, and it moves to Assigned and then In progress.</p></li>
+      <li><h4>Track</h4><p>The student follows the live status and timeline of their issue and gets a notification at each change, without having to contact anyone.</p></li>
+      <li><h4>Resolve</h4><p>When the work is done the admin marks it Fixed. The reporter confirms and it is Closed, or reopens it if the problem is still there.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="s4">
+    <h2><span class="n">4.0</span>Key features</h2>
+    <div class="grid3">
+      <div class="sub">
+        <h3>For students</h3>
+        <ul>
+          <li>Report an issue in a few steps, with a photo</li>
+          <li>Duplicate check before posting</li>
+          <li>Upvote with "Me too" and comment</li>
+          <li>My issues, with a status timeline</li>
+          <li>Confirm a fix or reopen it</li>
+          <li>Notifications on every status change</li>
+          <li>Flag inappropriate posts</li>
+        </ul>
+      </div>
+      <div class="sub">
+        <h3>For admins</h3>
+        <ul>
+          <li>Priority queue of open issues</li>
+          <li>Assign to a department</li>
+          <li>Change status with a full timeline</li>
+          <li>Merge duplicate reports</li>
+          <li>Remove posts with strikes and bans</li>
+          <li>Manage buildings, spots and categories</li>
+          <li>Invite other admins</li>
+        </ul>
+      </div>
+      <div class="sub">
+        <h3>For everyone</h3>
+        <ul>
+          <li>Public campus dashboard, no sign-in needed</li>
+          <li>Open, overdue and fixed counts</li>
+          <li>Issues open for 14 days are marked overdue</li>
+          <li>Works on phones and desktops</li>
+          <li>Light and dark themes</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="sec">
-    <h2>System design</h2>
-    <p>The full set of design diagrams for CampusCare is on the <a href="software-engineering.html">Software Engineering</a> page. Click any diagram to view it full size.</p>
-    <figure class="figure zoom" data-full="assets/diagrams/block-diagram.png" data-title="CampusCare — Block Diagram">
-      <img src="assets/diagrams/block-diagram.png" alt="Block diagram">
-      <figcaption>Block Diagram — system architecture</figcaption>
+  <section class="sec" id="s5">
+    <h2><span class="n">5.0</span>Tech stack</h2>
+    <table class="kv">
+      <thead><tr><th scope="col">Layer</th><th scope="col">Technology</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Frontend</th><td>React, Vite, Tailwind CSS</td></tr>
+        <tr><th scope="row">Backend</th><td>Node.js, Express (REST API), Zod validation</td></tr>
+        <tr><th scope="row">Database</th><td>PostgreSQL on Supabase</td></tr>
+        <tr><th scope="row">Authentication</th><td>Google sign-in through Supabase, JSON Web Tokens (JWT)</td></tr>
+        <tr><th scope="row">File storage</th><td>Supabase Storage for issue photos</td></tr>
+        <tr><th scope="row">Testing</th><td>Node test runner with PGlite, Vitest with Testing Library</td></tr>
+        <tr><th scope="row">Deployment</th><td>Frontend on Cloudflare Workers, API on Render</td></tr>
+        <tr><th scope="row">Version control</th><td>Git and GitHub</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec" id="s6">
+    <h2><span class="n">6.0</span>Security and fair use</h2>
+    <p>Because anyone on campus can post, CampusCare has rules that keep it useful and safe. Each one is enforced on the server, and many also in the database, so they cannot be bypassed from the browser.</p>
+    <div class="grid2">
+      <div class="sub"><h3>Who can sign in</h3><p>Only <code>@kletech.ac.in</code> accounts can create a profile. A database trigger rejects any other email.</p></div>
+      <div class="sub"><h3>Protected routes</h3><p>Every API call needs a valid JWT, and admin routes also check the user's role.</p></div>
+      <div class="sub"><h3>Limits</h3><p>Five reports per student per day, plus rate limits on reads and writes and a cap on request size.</p></div>
+      <div class="sub"><h3>Moderation</h3><p>Three flags alert the admins. A removed post gives the reporter a strike, and three strikes mean an automatic ban.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s7">
+    <h2><span class="n">7.0</span>How I built it</h2>
+    <p>I followed a proper software engineering process. I first gathered the requirements and modelled the system with six UML diagrams. I then designed a normalised PostgreSQL schema, built the Express REST API with the core rules written test-first, and built the React frontend on top of the API.</p>
+    <p>Finally I tested each flow end to end, with functional, interface and performance test cases, and deployed the application: the frontend on Cloudflare Workers, the API on Render and the database on Supabase. The full process is on the <a href="software-engineering.html">Software Engineering</a> page.</p>
+    <div class="outcome">
+      <h4>My learning outcome</h4>
+      <p>CampusCare brought every part of the Web Technologies course together, from frontend and backend to database, authentication, testing and deployment, in one real, working product.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="s8">
+    <h2><span class="n">8.0</span>Live site</h2>
+    <p>The application is deployed and running. Sign-in needs a KLE Tech Google account.</p>
+    <figure class="fig">
+      <a href="https://campuscare-frontend.jhimank49.workers.dev/" target="_blank" rel="noopener"><img src="assets/campuscare-preview.jpg" alt="CampusCare sign-in screen with Sign in with Google, next to a sample campus board showing fixed, overdue and assigned issues." loading="lazy"></a>
+      <figcaption><b>Figure 1.</b> The CampusCare sign-in screen. Click to open the live site.</figcaption>
     </figure>
-    <figure class="figure zoom" data-full="assets/diagrams/er-diagram.png" data-title="CampusCare — ER Diagram">
-      <img src="assets/diagrams/er-diagram.png" alt="ER diagram">
-      <figcaption>ER Diagram — database structure</figcaption>
+    <div class="btn-row">
+      <a class="btn" href="https://campuscare-frontend.jhimank49.workers.dev/" target="_blank" rel="noopener">Open live site</a>
+    </div>
+    <p class="muted" style="margin-top:14px">campuscare-frontend.jhimank49.workers.dev</p>
+  </section>
+
+  <section class="sec" id="s9">
+    <h2><span class="n">9.0</span>System design</h2>
+    <p>The full set of design diagrams is on the <a href="software-engineering.html">Software Engineering</a> page. These two show the overall shape of the system.</p>
+    <h3>Block diagram</h3>
+    <p>Three layers: the React frontend, the Express API and the Supabase data layer. Photos go straight from the browser to storage.</p>
+    <figure class="fig">
+      <a href="assets/diagrams/block-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/block-diagram.png" alt="Block diagram of CampusCare's presentation, application and data layers." loading="lazy"></a>
+      <figcaption><b>Figure 2.</b> System architecture.</figcaption>
+    </figure>
+    <h3>ER diagram</h3>
+    <p>Issues are at the centre, connected to users, categories, departments, spots, photos, comments, upvotes and status changes.</p>
+    <figure class="fig">
+      <a href="assets/diagrams/er-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/er-diagram.png" alt="ER diagram of the CampusCare database." loading="lazy"></a>
+      <figcaption><b>Figure 3.</b> Database structure.</figcaption>
     </figure>
   </section>
 </main>
-
-<div class="lightbox" id="lightbox">
-  <button class="x" id="lbClose" aria-label="Close">×</button>
-  <img id="lbImg" src="" alt="">
-  <div class="cap" id="lbCap"></div>
-</div>
-
-<footer class="footer">
-  <div class="wrap footer-in"><span>Himank Joshi — Web Technologies Portfolio</span><span>KLE Technological University · 2026</span></div>
+<footer class="foot">
+  <div class="wrap">Himank Joshi, 01FE25BCS385. Web Technologies, KLE Technological University, Hubballi.</div>
 </footer>
-
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

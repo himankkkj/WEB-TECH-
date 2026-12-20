@@ -118,10 +118,6 @@
     <h3>From ER diagram to tables</h3>
     <p>The ER diagram was converted into PostgreSQL tables. Every table is in Boyce–Codd normal form (BCNF). Values that can be worked out from other data, such as an issue's current status, its upvote count, its fix time and whether it is overdue, are never stored. They are calculated in a database view, so they can never go out of sync.</p>
     <p>An issue's status, for example, is simply its most recent row in <code>status_changes</code>, and an issue with no rows is open. This also gives a full timeline of every issue for free.</p>
-    <figure class="fig">
-      <a href="assets/diagrams/schema-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/schema-diagram.png" alt="Relational schema showing each table's columns, primary keys, foreign keys and crow's-foot relationships." loading="lazy"></a>
-      <figcaption><b>Figure 4.</b> Relational schema: tables, keys and cardinalities.</figcaption>
-    </figure>
   </section>
 
   <section class="sec" id="s7">
@@ -136,7 +132,7 @@
     </ol>
     <figure class="fig">
       <a href="assets/diagrams/activity-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/activity-diagram.png" alt="Activity diagram from sign in with Google through duplicate check, validation, assignment and fix, to reporter confirmation and closure." loading="lazy" style="max-height:1100px;width:auto"></a>
-      <figcaption><b>Figure 5.</b> Activity diagram for reporting and resolving an issue.</figcaption>
+      <figcaption><b>Figure 4.</b> Activity diagram for reporting and resolving an issue.</figcaption>
     </figure>
   </section>
 
@@ -159,7 +155,7 @@
     </table>
     <figure class="fig">
       <a href="assets/diagrams/state-transition-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/state-transition-diagram.png" alt="State transition diagram of the issue lifecycle: New report, Open, Assigned, In progress, Fixed, Reopened, Closed, Removed and Rejected." loading="lazy"></a>
-      <figcaption><b>Figure 6.</b> State transition diagram of an issue.</figcaption>
+      <figcaption><b>Figure 5.</b> State transition diagram of an issue.</figcaption>
     </figure>
   </section>
 
@@ -175,7 +171,7 @@
     </ol>
     <figure class="fig">
       <a href="assets/diagrams/sequence-diagram.png" target="_blank" rel="noopener"><img src="assets/diagrams/sequence-diagram.png" alt="Sequence diagram for reporting an issue across Student, Frontend, Supabase Storage, Backend API and PostgreSQL." loading="lazy"></a>
-      <figcaption><b>Figure 7.</b> Sequence diagram for reporting an issue. Solid arrows are requests, dashed arrows are responses.</figcaption>
+      <figcaption><b>Figure 6.</b> Sequence diagram for reporting an issue. Solid arrows are requests, dashed arrows are responses.</figcaption>
     </figure>
   </section>
 

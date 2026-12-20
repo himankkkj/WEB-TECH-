@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Engineering — Web Technologies Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Lato:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-in">
+    <a href="index.html" class="brand">Web Technologies Portfolio</a>
+    <nav class="navl">
+      <a href="index.html">About me</a>
+      <a href="web-technology.html">Web Technology</a>
+      <a href="software-engineering.html" class="active">Software Engineering</a>
+      <a href="learning.html">Learning</a>
+      <a href="skills.html">Skills</a>
+      <a href="project.html">Project</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="banner">
+  <div class="wrap">
+    <h1>Software Engineering</h1>
+    <p class="subtitle">Designing, modelling and building software in a structured way</p>
+  </div>
+</section>
+
+<main class="wrap content">
+  <section class="sec">
+    <h2>Overview</h2>
+    <p>Software engineering is the disciplined approach to building software: understanding requirements, designing a system before writing code, implementing it, and testing it. For CampusCare I followed this process and modelled the system using standard UML and design diagrams before development.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Process</h2>
+    <div class="dtable">
+      <div class="drow"><div class="dk">Requirements</div><div class="dv">Identify what students and admins need from the system</div></div>
+      <div class="drow"><div class="dk">Design</div><div class="dv">Model the architecture, data and behaviour with diagrams</div></div>
+      <div class="drow"><div class="dk">Implementation</div><div class="dv">Build the frontend, backend and database</div></div>
+      <div class="drow"><div class="dk">Testing</div><div class="dv">Verify each flow works end to end before deployment</div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>System design — CampusCare</h2>
+    <p>The six diagrams below model CampusCare's architecture, data and behaviour. Click any diagram to view it full size.</p>
+
+    <figure class="figure zoom" data-full="assets/diagrams/block-diagram.png" data-title="Block Diagram — System Architecture">
+      <img src="assets/diagrams/block-diagram.png" alt="Block diagram">
+      <figcaption>Block Diagram — overall system architecture (frontend, backend, database)</figcaption>
+    </figure>
+
+    <figure class="figure zoom" data-full="assets/diagrams/use-case-diagram.png" data-title="Use Case Diagram">
+      <img src="assets/diagrams/use-case-diagram.png" alt="Use case diagram">
+      <figcaption>Use Case Diagram — actions available to students and admins</figcaption>
+    </figure>
+
+    <figure class="figure zoom" data-full="assets/diagrams/er-diagram.png" data-title="ER Diagram">
+      <img src="assets/diagrams/er-diagram.png" alt="ER diagram">
+      <figcaption>ER Diagram — entities, attributes and relationships in the database</figcaption>
+    </figure>
+
+    <figure class="figure zoom" data-full="assets/diagrams/activity-diagram.png" data-title="Activity Diagram">
+      <img src="assets/diagrams/activity-diagram.png" alt="Activity diagram">
+      <figcaption>Activity Diagram — the flow of reporting and resolving an issue</figcaption>
+    </figure>
+
+    <figure class="figure zoom" data-full="assets/diagrams/state-transition-diagram.png" data-title="State Transition Diagram">
+      <img src="assets/diagrams/state-transition-diagram.png" alt="State transition diagram">
+      <figcaption>State Transition Diagram — states an issue moves through</figcaption>
+    </figure>
+
+    <figure class="figure zoom" data-full="assets/diagrams/sequence-diagram.png" data-title="Sequence Diagram">
+      <img src="assets/diagrams/sequence-diagram.png" alt="Sequence diagram">
+      <figcaption>Sequence Diagram — interaction between user, server and database over time</figcaption>
+    </figure>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox">
+  <button class="x" id="lbClose" aria-label="Close">×</button>
+  <img id="lbImg" src="" alt="">
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<footer class="footer">
+  <div class="wrap footer-in"><span>Himank Joshi — Web Technologies Portfolio</span><span>KLE Technological University · 2026</span></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

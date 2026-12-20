@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Technology — Web Technologies Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Lato:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-in">
+    <a href="index.html" class="brand">Web Technologies Portfolio</a>
+    <nav class="navl">
+      <a href="index.html">About me</a>
+      <a href="web-technology.html" class="active">Web Technology</a>
+      <a href="software-engineering.html">Software Engineering</a>
+      <a href="learning.html">Learning</a>
+      <a href="skills.html">Skills</a>
+      <a href="project.html">Project</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="banner">
+  <div class="wrap">
+    <h1>Web Technology</h1>
+    <p class="subtitle">The languages, frameworks and tools used to build modern web applications</p>
+  </div>
+</section>
+
+<main class="wrap content">
+  <section class="sec">
+    <h2>Overview</h2>
+    <p>Web technology is the set of standards, languages and tools used to build and run applications on the web. A modern web app is split into a <strong>frontend</strong> that runs in the browser, a <strong>backend</strong> that runs on a server, and a <strong>database</strong> that stores data — all communicating over HTTP. This subject covers each layer and how they fit together.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Frontend</h2>
+    <div class="dtable">
+      <div class="drow"><div class="dk">HTML</div><div class="dv">Structure and content of a page using semantic elements</div></div>
+      <div class="drow"><div class="dk">CSS</div><div class="dv">Layout, responsive design and styling (Flexbox, Grid, media queries)</div></div>
+      <div class="drow"><div class="dk">JavaScript</div><div class="dv">Interactivity, DOM manipulation and asynchronous requests (fetch)</div></div>
+      <div class="drow"><div class="dk">React</div><div class="dv">Component-based UI library for building single-page applications</div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Backend</h2>
+    <div class="dtable">
+      <div class="drow"><div class="dk">Node.js</div><div class="dv">JavaScript runtime for building server-side applications</div></div>
+      <div class="drow"><div class="dk">Express</div><div class="dv">Minimal web framework for routing and building REST APIs</div></div>
+      <div class="drow"><div class="dk">REST APIs</div><div class="dv">HTTP endpoints (GET, POST, PUT, DELETE) exchanging JSON</div></div>
+      <div class="drow"><div class="dk">Authentication</div><div class="dv">Sessions and JSON Web Tokens (JWT) for securing routes</div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Databases</h2>
+    <div class="dtable">
+      <div class="drow"><div class="dk">SQL / PostgreSQL</div><div class="dv">Relational data with tables, keys and structured queries</div></div>
+      <div class="drow"><div class="dk">MongoDB</div><div class="dv">Document database storing flexible JSON-like records</div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Tools</h2>
+    <ul class="list">
+      <li>Git and GitHub for version control</li>
+      <li>Vite for fast frontend builds and local development</li>
+      <li>Cloud deployment (Cloudflare Workers, hosting platforms)</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in"><span>Himank Joshi — Web Technologies Portfolio</span><span>KLE Technological University · 2026</span></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

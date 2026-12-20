@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project — Web Technologies Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Lato:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-in">
+    <a href="index.html" class="brand">Web Technologies Portfolio</a>
+    <nav class="navl">
+      <a href="index.html">About me</a>
+      <a href="web-technology.html">Web Technology</a>
+      <a href="software-engineering.html">Software Engineering</a>
+      <a href="learning.html">Learning</a>
+      <a href="skills.html">Skills</a>
+      <a href="project.html" class="active">Project</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="banner">
+  <div class="wrap">
+    <h1>CampusCare</h1>
+    <p class="subtitle">A full-stack campus issue tracker for KLE Technological University</p>
+  </div>
+</section>
+
+<main class="wrap content">
+  <section class="sec">
+    <h2>Overview</h2>
+    <p>CampusCare lets students report campus problems — broken projectors, Wi-Fi dead zones, lab issues — and track each one from <em>reported</em> to <em>resolved</em>. Admins triage every issue from a single dashboard, and a public board keeps the whole campus informed. It is a complete full-stack application that I designed, modelled, built and deployed.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Live site</h2>
+    <p>The application is deployed and running live. Click below to open it in a new tab.</p>
+    <a class="showcase" href="https://campuscare-frontend.jhimank49.workers.dev/" target="_blank" rel="noopener">
+      <div class="tb"><i></i><i></i><i></i><span class="url">campuscare-frontend.jhimank49.workers.dev</span></div>
+      <img src="assets/campuscare-preview.jpg" alt="CampusCare live application">
+      <figcaption>CampusCare — click to open the live site ↗</figcaption>
+    </a>
+    <div class="btnrow">
+      <a class="btn btn-solid" href="https://campuscare-frontend.jhimank49.workers.dev/" target="_blank" rel="noopener">Open live site ↗</a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Features</h2>
+    <ul class="list">
+      <li>Report an issue in seconds with category, location and description</li>
+      <li>Track each issue through its lifecycle: reported → in progress → resolved</li>
+      <li>Admin dashboard to triage, assign and update issues</li>
+      <li>Public campus board showing current and resolved issues</li>
+      <li>Secure sign-in with authentication and protected routes</li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <h2>Tech stack</h2>
+    <div class="dtable">
+      <div class="drow"><div class="dk">Frontend</div><div class="dv">React, Vite</div></div>
+      <div class="drow"><div class="dk">Backend</div><div class="dv">Node.js, Express (REST API)</div></div>
+      <div class="drow"><div class="dk">Database</div><div class="dv">PostgreSQL (Supabase)</div></div>
+      <div class="drow"><div class="dk">Auth</div><div class="dv">JSON Web Tokens (JWT)</div></div>
+      <div class="drow"><div class="dk">Deployment</div><div class="dv">Cloudflare Workers</div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>System design</h2>
+    <p>The full set of design diagrams for CampusCare is on the <a href="software-engineering.html">Software Engineering</a> page. Click any diagram to view it full size.</p>
+    <figure class="figure zoom" data-full="assets/diagrams/block-diagram.png" data-title="CampusCare — Block Diagram">
+      <img src="assets/diagrams/block-diagram.png" alt="Block diagram">
+      <figcaption>Block Diagram — system architecture</figcaption>
+    </figure>
+    <figure class="figure zoom" data-full="assets/diagrams/er-diagram.png" data-title="CampusCare — ER Diagram">
+      <img src="assets/diagrams/er-diagram.png" alt="ER diagram">
+      <figcaption>ER Diagram — database structure</figcaption>
+    </figure>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox">
+  <button class="x" id="lbClose" aria-label="Close">×</button>
+  <img id="lbImg" src="" alt="">
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<footer class="footer">
+  <div class="wrap footer-in"><span>Himank Joshi — Web Technologies Portfolio</span><span>KLE Technological University · 2026</span></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

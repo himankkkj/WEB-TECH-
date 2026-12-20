@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning — Web Technologies Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Lato:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-in">
+    <a href="index.html" class="brand">Web Technologies Portfolio</a>
+    <nav class="navl">
+      <a href="index.html">About me</a>
+      <a href="web-technology.html">Web Technology</a>
+      <a href="software-engineering.html">Software Engineering</a>
+      <a href="learning.html" class="active">Learning</a>
+      <a href="skills.html">Skills</a>
+      <a href="project.html">Project</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="banner">
+  <div class="wrap">
+    <h1>Learning</h1>
+    <p class="subtitle">What I learned building full-stack web applications this semester</p>
+  </div>
+</section>
+
+<main class="wrap content">
+  <section class="sec">
+    <h2>Overview</h2>
+    <p>Through the Web Technologies subject and the CampusCare project, I moved from writing isolated HTML pages to building and deploying a complete full-stack application. These are the main things I learned.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Frontend</h2>
+    <ul class="list">
+      <li>Building responsive layouts with CSS Flexbox and Grid</li>
+      <li>Structuring a UI as reusable React components with state and props</li>
+      <li>Fetching data from a backend API and updating the page without reloads</li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <h2>Backend</h2>
+    <ul class="list">
+      <li>Designing REST APIs with Express and handling requests and responses</li>
+      <li>Connecting a server to a database and running queries</li>
+      <li>Securing routes with authentication and JSON Web Tokens</li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <h2>Engineering practice</h2>
+    <ul class="list">
+      <li>Modelling a system with diagrams before writing code</li>
+      <li>Using Git and GitHub to track changes</li>
+      <li>Deploying an application so it runs live on the internet</li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <h2>Key takeaway</h2>
+    <p>The biggest lesson was that a working product comes from planning the whole system first — data, flows and interfaces — and then building each layer to fit, rather than coding feature by feature without a design.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in"><span>Himank Joshi — Web Technologies Portfolio</span><span>KLE Technological University · 2026</span></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

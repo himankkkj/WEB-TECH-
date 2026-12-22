@@ -45,6 +45,7 @@
         <li><a href="#s6"><b>6.0</b>Databases</a></li>
         <li><a href="#s7"><b>7.0</b>Tools and deployment</a></li>
         <li><a href="#s8"><b>8.0</b>How the layers work together</a></li>
+        <li><a href="#s9"><b>9.0</b>Lab app: FitTrack</a></li>
       </ol>
     </nav>
   </div>
@@ -275,6 +276,23 @@
       <li><h4>The server responds with JSON</h4><p>Express sends the issues back with status <code>200 OK</code>.</p></li>
       <li><h4>React updates the page</h4><p>The new data is stored in state and React shows the feed, without a page reload.</p></li>
     </ol>
+  </section>
+
+  <section class="sec" id="s9">
+    <h2><span class="n">9.0</span>Lab app: FitTrack</h2>
+    <p>FitTrack is a small gym management app I built in React to practise the core ideas of the framework. It runs live below: try the rep counter, add or edit a workout, or register a member.</p>
+    <ul>
+      <li><b>Routing:</b> four pages (Home, Workouts, Registration, About) and a not-found page, using React Router.</li>
+      <li><b>State with Redux:</b> the rep counter's count lives in a Redux Toolkit slice with increment, decrement and reset actions.</li>
+      <li><b>Context:</b> a theme context switches the whole app between light and dark.</li>
+      <li><b>Effects with cleanup:</b> the live clock clears its interval, and the member list fetch is aborted if the page closes.</li>
+      <li><b>Forms:</b> the workout form adds, edits and searches entries with immutable updates; the membership form validates name, email and program.</li>
+      <li><b>Error boundary:</b> a rendering failure shows a fallback with a retry button instead of a blank screen.</li>
+    </ul>
+    <div class="app-frame">
+      <iframe src="fittrack/index.html" title="FitTrack app, running live" loading="lazy"></iframe>
+    </div>
+    <div class="btn-row"><a class="btn" href="fittrack/index.html" target="_blank" rel="noopener">Open FitTrack full screen</a></div>
   </section>
 </main>
 <footer class="foot">

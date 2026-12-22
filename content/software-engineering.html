@@ -19,7 +19,6 @@
         <li><a href="#s8"><b>8.0</b>State transition diagram</a></li>
         <li><a href="#s9"><b>9.0</b>Sequence diagram</a></li>
         <li><a href="#s10"><b>10.0</b>Testing</a></li>
-        <li><a href="#s11"><b>11.0</b>Lab app: FitTrack</a></li>
       </ol>
     </nav>
   </div>
@@ -224,21 +223,5 @@
       <h4>What I learned</h4>
       <p>Planning and testing take time at the start but save far more later. The diagrams told me exactly what to build, and the tests told me immediately when something broke.</p>
     </div>
-  </section>
-  <section class="sec" id="s11">
-    <h2><span class="n">11.0</span>Lab app: FitTrack</h2>
-    <p>FitTrack is a small gym management app I built in React to practise the core ideas of the framework. It runs live below: try the rep counter, add or edit a workout, or register a member.</p>
-    <ul>
-      <li><b>Routing:</b> four pages (Home, Workouts, Registration, About) and a not-found page, using React Router.</li>
-      <li><b>State with Redux:</b> the rep counter's count lives in a Redux Toolkit slice with increment, decrement and reset actions.</li>
-      <li><b>Context:</b> a theme context switches the whole app between light and dark.</li>
-      <li><b>Effects with cleanup:</b> the live clock clears its interval, and the member list fetch is aborted if the page closes.</li>
-      <li><b>Forms:</b> the workout form adds, edits and searches entries with immutable updates; the membership form validates name, email and program.</li>
-      <li><b>Error boundary:</b> a rendering failure shows a fallback with a retry button instead of a blank screen.</li>
-    </ul>
-    <div class="app-frame">
-      <iframe src="fittrack/index.html" title="FitTrack app, running live" loading="lazy"></iframe>
-    </div>
-    <div class="btn-row"><a class="btn" href="fittrack/index.html" target="_blank" rel="noopener">Open FitTrack full screen</a></div>
   </section>
 </main>

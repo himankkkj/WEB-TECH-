@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignment | Himank Joshi, Web Technologies</title>
+<meta name="description" content="Himank Joshi, Web Technologies portfolio, KLE Technological University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-in">
+    <a href="index.html" class="brand">Himank Joshi <span>Web Technologies</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="navl" aria-label="Pages">
+      <a href="index.html">About me</a>
+      <a href="web-technology.html">Web Technology</a>
+      <a href="software-engineering.html">Software Engineering</a>
+      <a href="learning.html">Learning</a>
+      <a href="skills.html">Skills</a>
+      <a href="project.html">Project</a>
+      <a href="assignment.html" class="active" aria-current="page">Assignment</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<section class="banner">
+  <div class="wrap banner-in">
+    <div>
+      <h1>Assignment</h1>
+      <p class="tagline">Lab evaluations: the code, and the page it produces</p>
+      <p>These are my four Web Technologies lab evaluations, in order. Each one shows its source code file by file. Press <b>Run</b> under the code to start the program and use it right here on the page.</p>
+      <p>They move up the stack one step at a time: a plain HTML, CSS and JavaScript form, an Express and MySQL back end, a React front end, and finally a full system with user roles.</p>
+    </div>
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#e1"><b>1.0</b>Feedback form</a></li>
+        <li><a href="#e2"><b>2.0</b>Car rental management</a></li>
+        <li><a href="#e3"><b>3.0</b>Event registration system</a></li>
+        <li><a href="#e4"><b>4.0</b>Railway management system</a></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="sec" id="e1">
+    <h2><span class="n">1.0</span>Evaluation 1: Feedback form</h2>
+    <p>A login page followed by an event feedback form, written in plain HTML, CSS and JavaScript.</p>
+    <h3>What it does</h3>
+    <ul>
+      <li>The username must contain letters only (checked with a regular expression), and the password must be 5 to 10 characters long.</li>
+      <li>After a successful login the login form is hidden and the home page with the event list is shown, without reloading the page.</li>
+      <li>The feedback form rates Food and Internet; both must be answered before the thank-you summary is shown.</li>
+    </ul>
+    <h3>Changes I made</h3>
+    <ul>
+      <li>Messages appear under the form instead of <code>alert()</code> boxes, which are often blocked inside Google Sites.</li>
+      <li><code>summary()</code> now checks that an option is actually selected in both groups.</li>
+      <li>The layout is centred in a card, with a cleaner style for the inputs, radio groups and buttons.</li>
+    </ul>
+    <h3>Code</h3>
+    <div class="code-viewer">
+      <div class="code-tabs" role="tablist" aria-label="Files of evaluation 1">
+        <button type="button" role="tab" aria-selected="true" data-src="assignment/eval1/index.html">index.html</button>
+        <button type="button" role="tab" aria-selected="false" data-src="assignment/eval1/sihFeedback.js">sihFeedback.js</button>
+        <button type="button" role="tab" aria-selected="false" data-src="assignment/eval1/sihFeedback.css">sihFeedback.css</button>
+      </div>
+      <pre><code>Loading...</code></pre>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn run" data-run="assignment/eval1/index.html">Run</button>
+      <a class="btn ghost" href="assignment/eval1/index.html" target="_blank" rel="noopener">Open in new tab</a>
+    </div>
+    <div class="app-frame run-out" hidden>
+      <div class="run-label">Output</div>
+      <iframe title="Evaluation 1 output"></iframe>
+    </div>
+  </section>
+
+  <section class="sec" id="e2">
+    <h2><span class="n">2.0</span>Evaluation 2: Car rental management</h2>
+    <p>A car rental system with an Express server and a MySQL database of staff and vehicles. Admins add staff and cars, change prices and delete cars; the display page lists every car with the staff member responsible for it.</p>
+    <h3>What it does</h3>
+    <ul>
+      <li>Two tables, <code>staff</code> and <code>vehicle</code>, linked by a foreign key.</li>
+      <li><code>POST /addCar</code> first checks that the staff member exists, then inserts the car.</li>
+      <li><code>/addStaff</code>, <code>/deleteVehicle</code>, <code>/updatePrice</code> and <code>/getCars</code> (a JOIN of both tables) complete the CRUD operations.</li>
+    </ul>
+    <h3>Changes I made</h3>
+    <ul>
+      <li>GitHub Pages cannot run Node.js or MySQL, so when you press Run the same routes are answered inside the browser (<code>browser-server.js</code>), with the tables kept in memory. The server console at the bottom of the app shows each request and reply.</li>
+      <li>Delete and update now report when no vehicle has that ID.</li>
+      <li>The three pages (home, admin, display) are one app with a menu, a card for each admin form and a table for the fleet.</li>
+    </ul>
+    <h3>Code</h3>
+    <div class="code-viewer">
+      <div class="code-tabs" role="tablist" aria-label="Files of evaluation 2">
+        <button type="button" role="tab" aria-selected="true" data-src="assignment/eval2/schema.sql">schema.sql</button>
+        <button type="button" role="tab" aria-selected="false" data-src="assignment/eval2/server.js">server.js</button>
+        <button type="button" role="tab" aria-selected="false" data-src="assignment/eval2/index.html">index.html</button>
+        <button type="button" role="tab" aria-selected="false" data-src="assignment/eval2/app.js">app.js</button>
+        <button type="button" role="tab" aria-selected="false" data-src="assignment/eval2/browser-server.js">browser-server.js</button>
+      </div>
+      <pre><code>Loading...</code></pre>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn run" data-run="assignment/eval2/index.html">Run</button>
+      <a class="btn ghost" href="assignment/eval2/index.html" target="_blank" rel="noopener">Open in new tab</a>
+    </div>
+    <div class="app-frame run-out" hidden>
+      <div class="run-label">Output</div>
+      <iframe title="Evaluation 2 output"></iframe>
+    </div>
+  </section>
+
+  <section class="sec" id="e3">
+    <h2><span class="n">3.0</span>Evaluation 3: Event registration system</h2>
+    <p>A React app where a user logs in, browses upcoming events and registers for one. It uses components, props, state with <code>useState</code> and routing with React Router.</p>
+    <h3>What it does</h3>
+    <ul>
+      <li><code>App</code> holds the login and registration state and passes it down as props.</li>
+      <li>Routes: <code>/events</code> shows the event list and the registration form; <code>/registration</code> shows the submitted details and redirects back if nothing was submitted.</li>
+      <li><code>EventPage</code> uses <code>useNavigate</code> to move to the details page after a successful registration.</li>
+    </ul>
+    <h3>Changes I made</h3>
+    <ul>
+      <li>Added the <code>EventPage</code> and <code>RegistrationPage</code> components that <code>App</code> imports.</li>
+      <li><code>HashRouter</code> instead of <code>BrowserRouter</code>, and <code>createRoot</code> instead of the old <code>ReactDOM.render</code>, so it runs on GitHub Pages with React 18.</li>
+      <li>Login errors are shown on the page, the email is prefilled after login, and there is a log out button.</li>
+    </ul>
+    <h3>Code</h3>
+    <div class="code-viewer">
+      <div class="code-tabs" role="tablist" aria-label="Files of evaluation 3">
+        <button type="button" role="tab" aria-selected="true" data-src="assignment/eval3/src/App.jsx">App.jsx</button>
+        <button type="button" role="tab" aria-selected="false" data-src="assignment/eval3/src/main.jsx">main.jsx</button>
+        <button type="button" role="tab" aria-selected="false" data-src="assignment/eval3/src/components/LoginForm.jsx">LoginForm.jsx</button>
+        <button type="button" role="tab" aria-selected="false" data-src="assignment/eval3/src/components/EventList.jsx">EventList.jsx</button>
+        <button type="button" role="tab" aria-selected="false" data-src="assignment/eval3/src/components/RegistrationForm.jsx">RegistrationForm.jsx</button>
+        <button type="button" role="tab" aria-selected="false" data-src="assignment/eval3/src/components/RegistrationDetails.jsx">RegistrationDetails.jsx</button>
+        <button type="button" role="tab" aria-selected="false" data-src="assignment/eval3/src/pages/EventPage.jsx">EventPage.jsx</button>
+        <button type="button" role="tab" aria-selected="false" data-src="assignment/eval3/src/pages/RegistrationPage.jsx">RegistrationPage.jsx</button>
+        <button type="button" role="tab" aria-selected="false" data-src="assignment/eval3/src/styles/styles.css">styles.css</button>
+      </div>
+      <pre><code>Loading...</code></pre>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn run" data-run="assignment/eval3/app/index.html">Run</button>
+      <a class="btn ghost" href="assignment/eval3/app/index.html" target="_blank" rel="noopener">Open in new tab</a>
+    </div>
+    <div class="app-frame run-out" hidden>
+      <div class="run-label">Output</div>
+      <iframe title="Evaluation 3 output"></iframe>
+    </div>
+  </section>
+
+  <section class="sec" id="e4">
+    <h2><span class="n">4.0</span>Evaluation 4: Railway management system</h2>
+    <p>A railway portal with two roles. Staff update the status of trains; passengers view trains, book tickets and see their bookings. The Express server creates the MySQL database, its three tables and sample data on start-up.</p>
+    <h3>What it does</h3>
+    <ul>
+      <li>Tables <code>users</code>, <code>trains</code> and <code>tickets</code>, with foreign keys from tickets to users and trains, and ENUM columns for roles and statuses.</li>
+      <li><code>/register</code> and <code>/login</code> for both roles; <code>/updateTrainStatus</code> for staff.</li>
+      <li><code>/viewTrains</code>, <code>/bookTicket</code> and <code>/viewBookedTickets</code> (a JOIN filtered by user) for passengers.</li>
+    </ul>
+    <h3>Changes I made</h3>
+    <ul>
+      <li>Fixed the last <code>console.log</code>, which was missing the backticks around its template string.</li>
+      <li>Added a frontend (<code>index.html</code>, <code>app.js</code>) with a screen for each role. As in Evaluation 2, the routes run inside the browser when you press Run, and the server console shows every request.</li>
+      <li>Cancelled trains cannot be booked, and the ticket list shows each ticket's status.</li>
+    </ul>
+    <h3>Code</h3>
+    <div class="code-viewer">
+      <div class="code-tabs" role="tablist" aria-label="Files of evaluation 4">
+        <button type="button" role="tab" aria-selected="true" data-src="assignment/eval4/server.js">server.js</button>
+        <button type="button" role="tab" aria-selected="false" data-src="assignment/eval4/index.html">index.html</button>
+        <button type="button" role="tab" aria-selected="false" data-src="assignment/eval4/app.js">app.js</button>
+        <button type="button" role="tab" aria-selected="false" data-src="assignment/eval4/browser-server.js">browser-server.js</button>
+      </div>
+      <pre><code>Loading...</code></pre>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn run" data-run="assignment/eval4/index.html">Run</button>
+      <a class="btn ghost" href="assignment/eval4/index.html" target="_blank" rel="noopener">Open in new tab</a>
+    </div>
+    <div class="app-frame run-out" hidden>
+      <div class="run-label">Output</div>
+      <iframe title="Evaluation 4 output"></iframe>
+    </div>
+  </section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">Himank Joshi, 01FE25BCS385. Web Technologies, KLE Technological University, Hubballi.</div>
+</footer>
+<script src="script.js?v=5"></script>
+</body>
+</html>

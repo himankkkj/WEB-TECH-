@@ -12,9 +12,10 @@ PAGES = [
     ("learning.html", "Learning"),
     ("skills.html", "Skills"),
     ("project.html", "Project"),
+    ("assignment.html", "Assignment"),
     ("contact.html", "Contact"),
 ]
-V = "4"  # bump to refresh cached CSS/JS
+V = "5"  # bump to refresh cached CSS/JS
 
 SHELL = """<!DOCTYPE html>
 <html lang="en">

@@ -14,7 +14,7 @@ PAGES = [
     ("project.html", "Project"),
     ("contact.html", "Contact"),
 ]
-V = "3"  # bump to refresh cached CSS/JS
+V = "4"  # bump to refresh cached CSS/JS
 
 SHELL = """<!DOCTYPE html>
 <html lang="en">
